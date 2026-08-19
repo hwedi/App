@@ -1,0 +1,305 @@
+/* ============================================================
+   Design tokens
+   Calm + glanceable is the brief, not decorative. Palette leans
+   on a chalkboard green (the one colour every maths classroom
+   already has) instead of the usual cream/terracotta AI defaults.
+   ============================================================ */
+:root{
+  --bg: #F3F5F3;
+  --surface: #FFFFFF;
+  --surface-sunken: #EAEEEC;
+  --ink: #16211C;
+  --ink-muted: #55655C;
+  --line: #DAE1DD;
+
+  --primary: #1F4237;
+  --primary-strong: #16302A;
+  --primary-tint: #E4EEE9;
+
+  --good: #3F7D5C;
+  --good-tint: #E7F2EC;
+
+  --warn: #A85A3A;
+  --warn-tint: #F6E8E1;
+
+  --rest: #8C97A6;
+  --rest-tint: #ECEFF2;
+
+  --radius-s: 10px;
+  --radius-m: 16px;
+  --radius-l: 22px;
+
+  --tap-min: 48px;
+
+  --shadow-card: 0 1px 2px rgba(22,33,28,0.06), 0 1px 1px rgba(22,33,28,0.04);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*{ box-sizing: border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+h1,h2,h3,h4{ margin:0 0 4px; line-height:1.2; letter-spacing:-0.01em; }
+p{ margin:0 0 8px; }
+button, input, textarea, select{ font-family: inherit; }
+button{ cursor:pointer; }
+:focus-visible{ outline: 3px solid var(--primary); outline-offset: 2px; }
+
+/* ---------- App shell ---------- */
+#app{
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  max-width: 560px;
+  margin: 0 auto;
+  background: var(--bg);
+}
+
+.app-header{
+  padding: 14px 16px 10px;
+  background: var(--primary);
+  color: #fff;
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-shrink:0;
+}
+.app-header h1{ font-size: 1.05rem; font-weight:700; }
+.app-header .header-sub{ font-size:0.72rem; opacity:0.75; }
+
+.view{
+  flex:1;
+  overflow-y:auto;
+  padding: 14px 14px 90px;
+  -webkit-overflow-scrolling: touch;
+}
+.view[hidden]{ display:none; }
+
+/* ---------- Bottom nav ---------- */
+.bottom-nav{
+  position: fixed;
+  left:0; right:0; bottom:0;
+  max-width:560px;
+  margin:0 auto;
+  display:flex;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  z-index: 20;
+}
+.nav-btn{
+  flex:1;
+  border:0;
+  background:none;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  padding: 8px 2px 6px;
+  min-height: var(--tap-min);
+  color: var(--ink-muted);
+  font-size: 0.66rem;
+  font-weight:600;
+}
+.nav-btn .nav-icon{ font-size:1.25rem; line-height:1; }
+.nav-btn[aria-selected="true"]{ color: var(--primary); }
+.nav-btn[aria-selected="true"] .nav-icon{ transform: translateY(-1px); }
+
+/* ---------- Generic building blocks ---------- */
+.card{
+  background: var(--surface);
+  border-radius: var(--radius-m);
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--line);
+}
+.card h3{ font-size:1rem; }
+
+.section-label{
+  font-size: 0.72rem;
+  font-weight:700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin: 18px 0 8px;
+}
+.section-label:first-child{ margin-top:0; }
+
+.btn{
+  min-height: var(--tap-min);
+  border-radius: var(--radius-s);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight:600;
+  font-size:0.92rem;
+  padding: 10px 16px;
+}
+.btn-primary{ background: var(--primary); color:#fff; border-color: var(--primary); }
+.btn-primary:active{ background: var(--primary-strong); }
+.btn-good{ background: var(--good); color:#fff; border-color: var(--good); }
+.btn-warn{ background: var(--warn); color:#fff; border-color: var(--warn); }
+.btn-ghost{ background:transparent; border-color: transparent; color: var(--primary); }
+.btn-block{ width:100%; }
+.btn-sm{ min-height:36px; padding:6px 12px; font-size:0.8rem; }
+.btn-row{ display:flex; gap:8px; flex-wrap:wrap; }
+.btn[disabled]{ opacity:0.45; }
+
+input[type=text], input[type=number], input[type=date], textarea, select{
+  width:100%;
+  min-height: var(--tap-min);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+textarea{ min-height:72px; resize: vertical; }
+label{ display:block; font-size:0.8rem; font-weight:600; color: var(--ink-muted); margin: 10px 0 4px; }
+label:first-child{ margin-top:0; }
+
+.pill{
+  display:inline-block;
+  font-size:0.68rem;
+  font-weight:700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--primary-tint);
+  color: var(--primary);
+}
+.pill-warn{ background: var(--warn-tint); color: var(--warn); }
+.pill-rest{ background: var(--rest-tint); color: var(--rest); }
+
+.empty-state{
+  text-align:center;
+  padding: 40px 16px;
+  color: var(--ink-muted);
+}
+.empty-state .empty-icon{ font-size:2rem; display:block; margin-bottom:8px; }
+
+/* ============================================================
+   Prep Tracker
+   ============================================================ */
+.week-meta{ display:flex; gap:8px; align-items:flex-end; margin-bottom:6px; }
+.week-meta > div{ flex:1; }
+.progress-bar{
+  height:10px;
+  border-radius:999px;
+  background: var(--surface-sunken);
+  overflow:hidden;
+  margin: 6px 0 2px;
+}
+.progress-bar > div{ height:100%; background: var(--good); transition: width 0.25s ease; }
+.progress-label{ font-size:0.78rem; color: var(--ink-muted); }
+
+.day-card.is-rest{ opacity:0.55; }
+.day-card-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.day-card-head h3{ font-size:1rem; }
+.rest-toggle{ display:flex; align-items:center; gap:6px; font-size:0.75rem; font-weight:600; color: var(--ink-muted); }
+.block{
+  border-top: 1px dashed var(--line);
+  padding-top:8px;
+  margin-top:8px;
+}
+.block-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+.block-head .block-tag{ font-size:0.7rem; font-weight:700; color: var(--ink-muted); }
+.check-row{ display:flex; align-items:center; gap:8px; }
+.check-row input[type=checkbox]{ width:22px; height:22px; accent-color: var(--good); flex-shrink:0; }
+.check-row label{ margin:0; font-weight:500; color: var(--ink); font-size:0.8rem; }
+
+/* ============================================================
+   Curriculum Reference
+   ============================================================ */
+.filter-row{ display:flex; gap:8px; margin-bottom:10px; }
+.filter-row select{ flex:1; }
+.obj-card{ cursor:pointer; }
+.obj-card-top{ display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
+.obj-card-top .std{ font-size:0.7rem; font-weight:700; color: var(--primary); white-space:nowrap; }
+.obj-card h3{ font-size:0.95rem; }
+.obj-detail{ margin-top:10px; display:grid; gap:8px; }
+.obj-detail[hidden]{ display:none; }
+.obj-detail dt{ font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color: var(--ink-muted); }
+.obj-detail dd{ margin:2px 0 0; font-size:0.86rem; }
+
+/* ============================================================
+   Lesson Plan Builder
+   ============================================================ */
+.stage-block{ border-bottom: 1px solid var(--line); padding-bottom:14px; margin-bottom:14px; }
+.stage-block:last-child{ border-bottom:0; margin-bottom:0; padding-bottom:0; }
+.stage-head{ display:flex; align-items:center; justify-content:space-between; }
+.stage-head h3{ font-size:0.95rem; }
+.stage-min{ display:flex; align-items:center; gap:4px; }
+.stage-min input{ width:64px; min-height:38px; text-align:center; padding:6px; }
+.stage-min span{ font-size:0.72rem; color: var(--ink-muted); }
+.stage-hint{ font-size:0.76rem; color: var(--ink-muted); margin-bottom:8px; }
+
+.min-total-bar{
+  position:sticky; top:0; z-index:5;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  display:flex; align-items:center; justify-content:space-between;
+  box-shadow: var(--shadow-card);
+}
+.min-total-bar.ok{ border-color: var(--good); }
+.min-total-bar.bad{ border-color: var(--warn); }
+.min-total-bar strong{ font-size:1.1rem; }
+
+.hinge-option-row{
+  display:flex; gap:6px; align-items:flex-start;
+  background: var(--surface-sunken);
+  border-radius: var(--radius-s);
+  padding:8px;
+  margin-bottom:6px;
+}
+.hinge-option-row input[type=text]{ min-height:40px; }
+.hinge-option-row .hinge-fields{ flex:1; display:grid; gap:4px; }
+
+.plan-list-item{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.plan-list-item .meta{ font-size:0.75rem; color: var(--ink-muted); }
+
+/* ============================================================
+   Live Lesson Timer
+   ============================================================ */
+.timer-screen{ display:flex; flex-direction:column; align-items:center; justify-content:center; min-height: calc(100vh - 190px); text-align:center; }
+.timer-stage-name{ font-size:1.1rem; font-weight:700; color: var(--ink-muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px; }
+.timer-clock{ font-size:4.5rem; font-weight:800; font-variant-numeric: tabular-nums; line-height:1; color: var(--primary); margin-bottom:6px; }
+.timer-clock.low{ color: var(--warn); }
+.timer-progress{ width:100%; }
+.timer-controls{ display:flex; gap:10px; margin-top:22px; width:100%; }
+.timer-controls .btn{ flex:1; }
+.hinge-panel{ width:100%; text-align:left; margin-top:18px; }
+.hinge-panel .card{ background: var(--warn-tint); border-color: var(--warn); }
+
+/* ============================================================
+   Checklist
+   ============================================================ */
+.checklist-item{ display:flex; align-items:flex-start; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
+.checklist-item input[type=checkbox]{ width:24px; height:24px; margin-top:1px; accent-color: var(--good); flex-shrink:0; }
+.checklist-item label{ margin:0; font-weight:500; color: var(--ink); font-size:0.92rem; }
+.checklist-item.done label{ text-decoration: line-through; color: var(--ink-muted); }
+
+/* ---------- misc ---------- */
+.toast{
+  position:fixed; left:50%; bottom:78px; transform: translateX(-50%);
+  background: var(--primary-strong); color:#fff;
+  padding:10px 18px; border-radius:999px; font-size:0.85rem;
+  box-shadow: var(--shadow-card);
+  z-index: 30;
+  opacity:0; pointer-events:none; transition: opacity 0.2s ease;
+}
+.toast.show{ opacity:1; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ transition: none !important; animation: none !important; }
+}
